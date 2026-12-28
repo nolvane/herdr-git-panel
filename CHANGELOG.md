@@ -24,6 +24,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `Enter` no longer confirms approving, merging, starting failed jobs again
+  or closing the list; only `y` or a click does, as the README says. `Enter`
+  also opens a row in the browser, so it was easily pressed out of habit
+  (#50).
 - On GitLab, a line starting with `/` that the list posted as text now shows
   as `/merge later` in the activity tab, as on GitLab's page, instead of
   `\/merge later`. Inside code the backslash still shows. Descriptions and
