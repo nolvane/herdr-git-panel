@@ -72,7 +72,7 @@ between files, the arrows and the mouse wheel scroll, `q` or `Esc` go back.
 
 The list refreshes every 60 seconds; `r` (or a click on it at the bottom
 right) refreshes at once. The footer shows the most used keys and when the
-list last refreshed; `?` shows all keys.
+list last refreshed; `?` shows the keys.
 
 `q` closes the list after asking ("Close the git panel?", `y` to close, any
 other key keeps it). `Esc` never closes it: it only closes the panel, the
@@ -157,9 +157,9 @@ GitLab a line of the reason that starts with `/` is sent as text, never as
 a GitLab command (`\/` in front; inside a code block the backslash shows).
 
 `m` merges it after you confirm, only when GitLab or GitHub says it can be
-merged; otherwise the list says what is missing. The project's own rules
-there decide what it needs (approvals, a passed pipeline, no conflict,
-resolved threads). On GitHub a check that is not required does not stop the
+merged; otherwise the list says what is missing. A conflict always stops
+it; what else it needs (approvals, a passed pipeline, resolved threads) the
+project's own rules there decide. On GitHub a check that is not required does not stop the
 merge when it failed or still runs, so look at the CI dot first, or make
 the check required there. GitLab uses the merge request's own settings
 (squash, delete the branch), GitHub the repository's default merge method.
@@ -245,7 +245,7 @@ it opens the plugin's repository on GitHub.
 | `Ctrl+r` | Open ones with a failed pipeline: start the failed jobs again, after confirming |
 | `w` | Your own open ones: mark as draft, or as ready for review again |
 | `b` | Open ones: open the branch in a new Herdr workspace (a git worktree) |
-| `?` | All keys |
+| `?` | Show the keys |
 | `/` | Search |
 | `f` | Open ones: show all, needs me, open threads, pipeline failed, ready |
 | `s` | Sort by the next key |
