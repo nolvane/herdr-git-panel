@@ -37,8 +37,8 @@ Narrow panes drop columns (opened, changes, people, approvals, pipeline)
 before the title gets shorter than 30 characters. Labels show in the details
 panel only.
 
-`compact = true` gives one line per merge request, with the number and the
-labels in columns of their own.
+`compact = true` gives one line per merge request, with the number in a
+column of its own.
 
 `p` opens the details panel (on the right on wide panes, below otherwise).
 **Overview**: title, status, branches, author, every reviewer and where they
@@ -157,8 +157,11 @@ GitLab a line of the reason that starts with `/` is sent as text, never as
 a GitLab command (`\/` in front; inside a code block the backslash shows).
 
 `m` merges it after you confirm, only when GitLab or GitHub says it can be
-merged (approved, pipeline passed, no conflict, threads resolved); otherwise
-the list says what is missing. GitLab uses the merge request's own settings
+merged; otherwise the list says what is missing. The project's own rules
+there decide what it needs (approvals, a passed pipeline, no conflict,
+resolved threads). On GitHub a check that is not required does not stop the
+merge when it failed or still runs, so look at the CI dot first, or make
+the check required there. GitLab uses the merge request's own settings
 (squash, delete the branch), GitHub the repository's default merge method.
 Either way it only goes through if nobody pushed since the list loaded it.
 
@@ -211,8 +214,8 @@ action.
 
 Click a row to select it, double-click to open it in the browser. Click a tab,
 the title (open / merged / closed), the project name (this project / all), a
-column heading (sort), a part of the second header line or a key hint in the
-footer. The wheel moves through the list, or scrolls the details panel when
+column heading (sort), the search field, the filter or the sort chip in the
+header, or a key hint in the footer. The wheel moves through the list, or scrolls the details panel when
 the pointer is over it.
 
 The help (`?`) shows the plugin's version in its bottom border; a click on
@@ -223,6 +226,8 @@ it opens the plugin's repository on GitHub.
 | Key | What it does |
 |---|---|
 | `↑` `↓` or `j` `k` | Move |
+| `g` `G` or `Home` `End` | First or last row |
+| `PageUp` `PageDown` | Move by 10 rows |
 | `Tab` `Shift+Tab`, `←` `→`, `h` `l` or `1` `2` `3` | Switch between "Mine", "To review" and "All" |
 | `Enter` or `o` | Open the merge request in the browser |
 | `p` or `Space` | Details panel on or off; `Ctrl+d` `Ctrl+u` scroll it |
@@ -251,7 +256,7 @@ it opens the plugin's repository on GitHub.
 | `z` | Switch between open, merged and closed ones |
 | `i` | Switch between Nerd Font icons and plain symbols (saved) |
 | `Esc` | Close the panel, clear the search or filter (never closes the list) |
-| `q` | Close the list, after confirming with `y` |
+| `q` or `Ctrl+c` | Close the list, after confirming with `y` |
 
 ## Install
 
@@ -360,8 +365,8 @@ When the list opens, it reads the git remote of its directory from
 
 Comments load when a merge request's activity tab is open. The list only
 writes what you asked for: an approval or taking one back, a merge, a reply
-to a thread, a comment or a change request (all after confirming), and
-resolving a thread or opening it again. Starting a failed pipeline again
+to a thread, a comment or a change request (all after confirming), marking
+your own as draft or ready, and resolving a thread or opening it again. Starting a failed pipeline again
 (after confirming) asks the forge for the current head first, then sends
 GitLab's GraphQL `pipelineRetry`, or GitHub's REST `rerun-failed-jobs` for
 each failed GitHub Actions run, through `gh api`. Replies, comments and change
@@ -372,8 +377,10 @@ quick action line in front, and replies, comments and change requests
 get a backslash before lines starting with `/`. `b` runs
 `git fetch` against the clone's remote, creates or moves forward a local
 branch that is not checked out anywhere, sets its upstream when it has
-none, and asks Herdr to create the folder. Nothing else is stored and
-nothing else is contacted. The list only runs while it is open.
+none, and asks Herdr to create the folder. The plugin stores two things: the
+icon choice of `i` in its `config.toml`, and the ids of the open list panes
+in its state directory. Nothing else is stored and nothing else is
+contacted. The list only runs while it is open.
 
 ## Development
 

@@ -1908,15 +1908,17 @@ impl App {
         // Closing the panel waits for y; any other key keeps it open.
         if self.ask_quit {
             self.ask_quit = false;
-            if matches!(code, KeyCode::Char('y') | KeyCode::Enter) {
+            if code == KeyCode::Char('y') {
                 self.quit = true;
             }
             return;
         }
-        // While an approval waits for an answer, only y and n count.
+        // While an approval, a merge or a new start of failed jobs waits for
+        // an answer, only y goes ahead. Enter does not: it opens a row in the
+        // browser, so it is easily pressed out of habit.
         if self.confirm.is_some() {
             match code {
-                KeyCode::Char('y') | KeyCode::Enter => self.confirm_action(),
+                KeyCode::Char('y') => self.confirm_action(),
                 KeyCode::Char('n') | KeyCode::Esc | KeyCode::Char('q') => {
                     self.confirm = None;
                     self.say("Cancelled");
@@ -4310,6 +4312,35 @@ mod tests {
         assert!(!footer.contains("q close"), "{footer}");
         click(&mut app, x, 19);
         assert!(app.help, "{footer}");
+    }
+
+    #[test]
+    fn enter_never_confirms_a_question_only_y_does() {
+        for action in [
+            Action::Approve,
+            Action::Revoke,
+            Action::Merge,
+            Action::Retry,
+        ] {
+            let mut app = app();
+            app.confirm = Some(Confirm {
+                action,
+                mr: sample_mr(1),
+            });
+            press(&mut app, KeyCode::Enter);
+            assert!(app.confirm.is_some(), "the question stays");
+            press(&mut app, KeyCode::Char('n'));
+            assert!(app.confirm.is_none());
+        }
+        // Closing the list: Enter is any other key, which keeps it open.
+        let mut app = app();
+        press(&mut app, KeyCode::Char('q'));
+        assert!(app.ask_quit);
+        press(&mut app, KeyCode::Enter);
+        assert!(!app.ask_quit && !app.quit);
+        press(&mut app, KeyCode::Char('q'));
+        press(&mut app, KeyCode::Char('y'));
+        assert!(app.quit);
     }
 
     #[test]
